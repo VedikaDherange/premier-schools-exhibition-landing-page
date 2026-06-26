@@ -1,0 +1,150 @@
+/* ==========================================================================
+   ANIMATIONS CSS - Premier Schools Exhibition
+   ========================================================================== */
+
+/* 1. FLOAT ANIMATIONS FOR CAPSULE IMAGES (GPU ACCELERATED)
+   ========================================================================== */
+@keyframes floatSlow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+@keyframes floatMedium {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-25px); }
+}
+
+@keyframes floatFast {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-35px); }
+}
+
+.float-slow {
+    animation: floatSlow 6s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.float-medium {
+    animation: floatMedium 5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.float-fast {
+    animation: floatFast 4s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* 2. INFINITE CONTINUOUS MARQUEES
+   ========================================================================== */
+@keyframes marqueeLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+.marquee__track--left {
+    display: flex;
+    width: max-content;
+    animation: marqueeLeft 30s linear infinite;
+    will-change: transform;
+}
+
+.marquee__track--right {
+    display: flex;
+    width: max-content;
+    animation: marqueeRight 30s linear infinite;
+    will-change: transform;
+}
+
+/* Pause animations on hover/focus */
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+}
+
+/* 3. SCROLL REVEAL TRANSITIONS (INTERSECTION OBSERVER)
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
+}
+
+.reveal--fade-up {
+    transform: translateY(30px);
+}
+
+.reveal--fade-in {
+    transform: scale(0.98);
+}
+
+.reveal--slide-left {
+    transform: translateX(40px);
+}
+
+.reveal--slide-right {
+    transform: translateX(-40px);
+}
+
+/* Reveal Active State */
+.reveal.reveal--active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Stagger delays (applied dynamically or via CSS) */
+.reveal--delay-1 { transition-delay: 100ms; }
+.reveal--delay-2 { transition-delay: 200ms; }
+.reveal--delay-3 { transition-delay: 300ms; }
+.reveal--delay-4 { transition-delay: 400ms; }
+.reveal--delay-5 { transition-delay: 500ms; }
+
+/* 4. BUTTON AND CARD INTERACTIVE HOVER STATE
+   ========================================================================== */
+.btn-hover-effect {
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-hover-effect:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-hover-effect:active {
+    transform: scale(0.98);
+}
+
+/* 5. PREFERS REDUCED MOTION OVERRIDE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+    
+    .float-slow,
+    .float-medium,
+    .float-fast,
+    .marquee__track--left,
+    .marquee__track--right {
+        animation: none !important;
+        transform: none !important;
+    }
+    
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
